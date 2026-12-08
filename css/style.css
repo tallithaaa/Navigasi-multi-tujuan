@@ -1,0 +1,947 @@
+/* Variabel warna utama: gradasi hijau tua ke tosca */
+:root {
+  --hijau-tua: #0f5132;
+  --tosca: #0d9488;
+  --hijau-awal: #16a34a;
+  --oranye-tujuan: #f97316;
+  --gradasi-utama: linear-gradient(135deg, #0f5132, #0d9488);
+  --teks-gelap: #1f2937;
+  --teks-redup: #6b7280;
+  --garis-halus: #e5e7eb;
+  --latar-panel: #f8fafc;
+  --bayangan: 0 6px 20px rgba(15, 23, 42, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: "Inter", sans-serif;
+  color: var(--teks-gelap);
+  background-color: #e5e7eb;
+}
+
+/* Tata letak utama: panel kiri + peta penuh di kanan */
+.wadah-utama {
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+
+.panel-kiri {
+  width: 372px;
+  flex-shrink: 0;
+  height: 100%;
+  overflow-y: auto;
+  background-color: var(--latar-panel);
+  border-right: 1px solid var(--garis-halus);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 1000;
+}
+
+.area-peta {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+}
+
+#peta {
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* Gaya umum kartu putih rapi */
+.kartu {
+  background-color: #ffffff;
+  border: 1px solid var(--garis-halus);
+  border-radius: 16px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+  padding: 14px;
+}
+
+.kepala-kartu {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.merek-aplikasi {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ikon-merek {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--gradasi-utama);
+  display: inline-block;
+}
+
+.nama-aplikasi {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  background: var(--gradasi-utama);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.tombol-ulang {
+  border: 1px solid var(--garis-halus);
+  background-color: #f9fafb;
+  color: var(--teks-gelap);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.tombol-ulang:hover {
+  background-color: #f3f4f6;
+}
+
+/* Daftar titik awal & tujuan */
+.daftar-titik {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 8px;
+}
+
+.wadah-daftar-tujuan {
+  max-height: 165px;
+  overflow-y: auto;
+}
+
+.baris-titik {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  min-height: 34px;
+}
+
+.kolom-ikon {
+  width: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  padding-top: 5px;
+}
+
+.titik-awal-ikon {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: var(--hijau-awal);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.pin-tujuan-ikon {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: var(--oranye-tujuan);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.garis-putus {
+  width: 0;
+  flex-grow: 1;
+  min-height: 12px;
+  border-left: 2px dashed #cbd5e1;
+  margin-top: 3px;
+}
+
+.isi-titik {
+  flex-grow: 1;
+  min-width: 0;
+  padding: 2px 0 7px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.label-kecil {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--teks-redup);
+  line-height: 1.2;
+}
+
+.nama-titik {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--teks-gelap);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 2px;
+}
+
+.nama-titik.kosong {
+  font-weight: 400;
+  color: var(--teks-redup);
+}
+
+.tombol-hapus {
+  border: none;
+  background: transparent;
+  color: var(--teks-redup);
+  font-size: 18px;
+  line-height: 1;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  cursor: pointer;
+  align-self: center;
+  flex-shrink: 0;
+}
+
+.tombol-hapus:hover {
+  background-color: #fee2e2;
+  color: #dc2626;
+}
+
+/* Kotak pencarian lokasi */
+.area-cari {
+  position: relative;
+}
+
+.input-cari {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--garis-halus);
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--teks-gelap);
+  background-color: #f9fafb;
+  outline: none;
+}
+
+.input-cari:focus {
+  background-color: #ffffff;
+  border-color: var(--tosca);
+}
+
+.daftar-saran {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  background-color: #ffffff;
+  border: 1px solid var(--garis-halus);
+  border-radius: 12px;
+  box-shadow: var(--bayangan);
+  max-height: 200px;
+  overflow-y: auto;
+  z-index: 1300;
+}
+
+.item-saran {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px;
+  font-size: 13px;
+  cursor: pointer;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.item-saran:last-child {
+  border-bottom: none;
+}
+
+.item-saran:hover {
+  background-color: #f0fdf4;
+}
+
+.item-saran-kategori {
+  font-size: 11px;
+  color: var(--teks-redup);
+  flex-shrink: 0;
+}
+
+/* Pilihan mode berbentuk pill / segmented */
+.pilihan-mode {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 4px;
+  margin-top: 10px;
+  padding: 4px;
+  background-color: #f1f5f9;
+  border-radius: 999px;
+}
+
+.tombol-mode {
+  border: none;
+  background: transparent;
+  color: var(--teks-redup);
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 7px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.tombol-mode.aktif {
+  background-color: #ffffff;
+  color: var(--hijau-tua);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.1);
+}
+
+.aksi-kartu {
+  margin-top: 10px;
+}
+
+.tombol-utama {
+  width: 100%;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 14px;
+  background: var(--gradasi-utama);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(13, 148, 136, 0.25);
+}
+
+.tombol-utama:hover {
+  opacity: 0.94;
+}
+
+/* Wadah hasil di panel kiri (menjadi bottom sheet di HP) */
+.wadah-hasil {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pegangan-sheet {
+  display: none;
+  width: 38px;
+  height: 4px;
+  border-radius: 999px;
+  background-color: #cbd5e1;
+  margin: 0 auto 4px;
+  flex-shrink: 0;
+}
+
+.judul-bagian {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--teks-gelap);
+}
+
+/* Kartu Animasi Kendaraan */
+.kepala-animasi {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.lencana-status {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background-color: #f0fdfa;
+  color: var(--hijau-tua);
+  border: 1px solid #ccfbf1;
+}
+
+.lencana-status.selesai {
+  background-color: #dcfce7;
+  color: #166534;
+  border-color: #bbf7d0;
+}
+
+.lencana-status.jeda {
+  background-color: #fef3c7;
+  color: #92400e;
+  border-color: #fde68a;
+}
+
+.grup-tombol-animasi {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr 1fr;
+  gap: 8px;
+}
+
+.tombol-animasi {
+  border-radius: 10px;
+  padding: 8px 8px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: opacity 0.15s ease, background-color 0.15s ease;
+}
+
+.tombol-animasi:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.tombol-animasi.utama {
+  background: var(--gradasi-utama);
+  color: #ffffff;
+}
+
+.tombol-animasi.sekunder {
+  background-color: #fefce8;
+  color: #854d0e;
+  border-color: #fde68a;
+}
+
+.tombol-animasi.garis {
+  background-color: #ffffff;
+  color: var(--hijau-tua);
+  border-color: #99f6e4;
+}
+
+/* Kartu Hasil Rute */
+.panel-hasil {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.chip-urutan {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.chip-lokasi {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background-color: #f8fafc;
+  border: 1px solid var(--garis-halus);
+  border-radius: 999px;
+  padding: 3px 9px 3px 4px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--teks-gelap);
+}
+
+.chip-lencana {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chip-lencana.awal {
+  background-color: var(--hijau-awal);
+}
+
+.chip-lencana.tujuan {
+  background-color: var(--oranye-tujuan);
+}
+
+.panah-chip {
+  font-size: 11px;
+  color: var(--teks-redup);
+}
+
+.daftar-ruas-hasil {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.item-ruas {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  background-color: #f9fafb;
+  border: 1px solid var(--garis-halus);
+  border-radius: 12px;
+  padding: 9px 11px;
+}
+
+.strip-warna-ruas {
+  width: 4px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.isi-ruas {
+  flex-grow: 1;
+  min-width: 0;
+}
+
+.kepala-ruas {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.judul-ruas {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--teks-gelap);
+  line-height: 1.35;
+}
+
+.jarak-ruas {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--hijau-tua);
+  flex-shrink: 0;
+}
+
+.detail-jalur-ruas {
+  font-size: 11px;
+  color: var(--teks-redup);
+  line-height: 1.4;
+  margin-top: 3px;
+}
+
+/* Banner total jarak gelap bergaya ringkas */
+.kotak-total-hasil {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--gradasi-utama);
+  color: #ffffff;
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.label-total {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.sublabel-waktu {
+  font-size: 11px;
+  opacity: 0.9;
+  margin-top: 2px;
+}
+
+.angka-total-besar {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  flex-shrink: 0;
+}
+
+/* Baris perbandingan dengan mode lainnya */
+.baris-perbandingan {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #0f766e;
+  background-color: #f0fdfa;
+  border: 1px solid #ccfbf1;
+  border-radius: 10px;
+  padding: 8px 10px;
+  line-height: 1.4;
+}
+
+/* Tombol bulat kecil & panel "Jelajahi jaringan jalan" di kanan atas peta */
+.tombol-jelajah {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #ffffff;
+  color: var(--teks-gelap);
+  border: 1px solid var(--garis-halus);
+  border-radius: 999px;
+  padding: 9px 14px;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  box-shadow: var(--bayangan);
+  cursor: pointer;
+}
+
+.tombol-jelajah:hover {
+  background-color: #f9fafb;
+}
+
+.ikon-jelajah {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--gradasi-utama);
+  box-shadow: 0 0 0 3px #ccfbf1;
+}
+
+.panel-jelajah {
+  position: absolute;
+  top: 62px;
+  right: 16px;
+  width: 300px;
+  max-width: calc(100% - 32px);
+  max-height: calc(100% - 140px);
+  background-color: #ffffff;
+  border-radius: 16px;
+  box-shadow: var(--bayangan);
+  padding: 14px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.kepala-jelajah {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.judul-jelajah {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--teks-gelap);
+}
+
+.subjudul-jelajah {
+  font-size: 11.5px;
+  color: var(--teks-redup);
+  margin-top: 2px;
+}
+
+.grup-tombol-jelajah {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tombol-jelajah-aksi {
+  width: 100%;
+  text-align: left;
+  border: 1px solid var(--garis-halus);
+  background-color: #f9fafb;
+  color: var(--teks-gelap);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 8px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.tombol-jelajah-aksi:hover {
+  background-color: #f0fdf4;
+  border-color: #99f6e4;
+  color: var(--hijau-tua);
+}
+
+.tombol-jelajah-aksi.aktif {
+  background: var(--gradasi-utama);
+  color: #ffffff;
+  border-color: transparent;
+}
+
+.isi-jelajah {
+  background-color: #f8fafc;
+  border: 1px solid var(--garis-halus);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-y: auto;
+  max-height: 240px;
+}
+
+.daftar-pohon {
+  list-style: none;
+  margin: 0;
+  padding-left: 0;
+}
+
+.daftar-pohon ul {
+  list-style: none;
+  margin: 3px 0 3px 8px;
+  padding-left: 12px;
+  border-left: 1.5px dashed #cbd5e1;
+}
+
+.item-pohon {
+  margin: 3px 0;
+}
+
+.label-pohon {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--teks-gelap);
+}
+
+.label-pohon.akar {
+  font-weight: 700;
+  color: var(--hijau-tua);
+}
+
+.tombol-bersih-jelajah {
+  border: 1px solid var(--garis-halus);
+  background-color: #ffffff;
+  color: var(--teks-redup);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 7px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.tombol-bersih-jelajah:hover {
+  color: var(--teks-gelap);
+  background-color: #f3f4f6;
+}
+
+/* Notifikasi ramah di bagian bawah layar */
+.notifikasi {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  z-index: 2000;
+  background-color: #1f2937;
+  color: #ffffff;
+  padding: 11px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: var(--bayangan);
+  max-width: calc(100vw - 32px);
+  text-align: center;
+}
+
+.notifikasi.peringatan {
+  background: var(--gradasi-utama);
+}
+
+.tersembunyi {
+  display: none !important;
+}
+
+/* --- Marker Peta (L.divIcon) --- */
+.marker-biasa {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background-color: #0f766e;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.35);
+}
+
+.marker-penghubung {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #64748b;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Lingkaran hijau bertuliskan "S" untuk titik awal */
+.marker-awal {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background-color: var(--hijau-awal);
+  color: #ffffff;
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 3px 10px rgba(22, 163, 74, 0.55);
+  font-family: "Inter", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Pin oranye bernomor untuk titik tujuan */
+.marker-tujuan {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background-color: var(--oranye-tujuan);
+  color: #ffffff;
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+  font-family: "Inter", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Marker menyala bernomor saat animasi jelajah BFS/DFS */
+.marker-jelajah {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--gradasi-utama);
+  color: #ffffff;
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 0 0 5px rgba(13, 148, 136, 0.28), 0 3px 8px rgba(0, 0, 0, 0.35);
+  font-family: "Inter", sans-serif;
+  font-size: 11.5px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Ikon motor bergerak di atas rute */
+.marker-kendaraan {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  border: 2.5px solid var(--tosca);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.32);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Tooltip nama lokasi saat kursor diarahkan ke marker */
+.leaflet-tooltip.label-lokasi {
+  background-color: #ffffff;
+  color: var(--teks-gelap);
+  border: 1px solid var(--garis-halus);
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-family: "Inter", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+}
+
+/* --- Tampilan Responsif HP (layar penuh + kartu atas + bottom sheet) --- */
+@media (max-width: 768px) {
+  .wadah-utama {
+    display: block;
+    position: relative;
+  }
+
+  .area-peta {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .panel-kiri {
+    position: static;
+    width: 0;
+    height: 0;
+    padding: 0;
+    border: none;
+    overflow: visible;
+    background: transparent;
+  }
+
+  #kartu-rute {
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    z-index: 1000;
+    box-shadow: var(--bayangan);
+    padding: 12px;
+  }
+
+  .wadah-daftar-tujuan {
+    max-height: 100px;
+  }
+
+  .wadah-hasil {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1050;
+    background-color: var(--latar-panel);
+    border-top: 1px solid var(--garis-halus);
+    border-radius: 18px 18px 0 0;
+    box-shadow: 0 -8px 24px rgba(15, 23, 42, 0.15);
+    padding: 10px 12px 14px;
+    max-height: 46vh;
+    overflow-y: auto;
+  }
+
+  .pegangan-sheet {
+    display: block;
+  }
+
+  .tombol-jelajah {
+    top: auto;
+    right: auto;
+    left: 12px;
+    bottom: 18px;
+  }
+
+  .panel-jelajah {
+    top: auto;
+    left: 10px;
+    right: 10px;
+    bottom: 66px;
+    width: auto;
+    max-width: none;
+    max-height: 48vh;
+  }
+
+  .notifikasi {
+    bottom: 72px;
+  }
+}

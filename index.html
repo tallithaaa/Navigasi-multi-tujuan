@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JalurKita — Peta &amp; Navigasi</title>
+
+  <!-- Ikon tab sederhana agar browser tidak memunculkan error 404 favicon -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%230d9488'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23ffffff'/%3E%3C/svg%3E"
+  />
+
+  <!-- Font Inter agar tampilan bersih dan modern -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- CSS Leaflet 1.9.4 dari CDN jsdelivr -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"
+  />
+
+  <!-- CSS aplikasi kita -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="wadah-utama">
+    <!-- Panel kiri berisi kartu pemilihan titik, kontrol animasi, dan hasil rute -->
+    <aside id="panel-kiri" class="panel-kiri" aria-label="Panel navigasi">
+      <!-- Kartu 1: Pemilihan Titik Awal, Tujuan, Mode, dan Tombol Cari -->
+      <section id="kartu-rute" class="kartu">
+        <div class="kepala-kartu">
+          <div class="merek-aplikasi">
+            <span class="ikon-merek"></span>
+            <span class="nama-aplikasi">JalurKita</span>
+          </div>
+          <button id="tombol-ulang" class="tombol-ulang" type="button">Ulang</button>
+        </div>
+
+        <!-- Daftar titik awal dan tujuan dengan garis putus-putus penghubung -->
+        <div class="daftar-titik">
+          <div class="baris-titik baris-awal">
+            <div class="kolom-ikon">
+              <span class="titik-awal-ikon">S</span>
+              <span id="garis-penghubung-awal" class="garis-putus tersembunyi"></span>
+            </div>
+            <div class="isi-titik">
+              <span class="label-kecil">Titik awal</span>
+              <span id="teks-titik-awal" class="nama-titik kosong">
+                Klik titik di peta atau cari lokasi
+              </span>
+            </div>
+            <button
+              id="hapus-titik-awal"
+              class="tombol-hapus tersembunyi"
+              type="button"
+              title="Hapus titik awal"
+              aria-label="Hapus titik awal"
+            >
+              &times;
+            </button>
+          </div>
+
+          <div id="wadah-daftar-tujuan" class="wadah-daftar-tujuan"></div>
+        </div>
+
+        <!-- Kotak pencarian lokasi dengan saran otomatis -->
+        <div class="area-cari">
+          <input
+            id="input-cari"
+            class="input-cari"
+            type="text"
+            placeholder="Cari lokasi untuk ditambah..."
+            autocomplete="off"
+          />
+          <div id="daftar-saran" class="daftar-saran tersembunyi"></div>
+        </div>
+
+        <!-- Pilihan mode navigasi berbentuk segmented pill -->
+        <div class="pilihan-mode" role="group" aria-label="Pilih cara pengurutan rute">
+          <button
+            id="mode-urutan"
+            class="tombol-mode aktif"
+            type="button"
+            data-mode="urutan"
+          >
+            Sesuai urutan
+          </button>
+          <button
+            id="mode-greedy"
+            class="tombol-mode"
+            type="button"
+            data-mode="greedy"
+          >
+            Rute tercepat (otomatis)
+          </button>
+        </div>
+
+        <div class="aksi-kartu">
+          <button id="tombol-cari-rute" class="tombol-utama" type="button">
+            Cari rute
+          </button>
+        </div>
+      </section>
+
+      <!-- Wadah bawah untuk kartu animasi + hasil rute (di HP menjadi bottom sheet) -->
+      <div id="wadah-hasil" class="wadah-hasil tersembunyi">
+        <div class="pegangan-sheet" aria-hidden="true"></div>
+
+        <!-- Kartu 2: Kontrol Animasi Kendaraan -->
+        <section id="kartu-animasi" class="kartu kartu-animasi" aria-label="Animasi kendaraan">
+          <div class="kepala-animasi">
+            <span class="judul-bagian">Animasi Kendaraan</span>
+            <span id="status-animasi" class="lencana-status">Siap berangkat</span>
+          </div>
+          <div class="grup-tombol-animasi">
+            <button id="tombol-mulai-animasi" class="tombol-animasi utama" type="button">
+              Mulai Animasi
+            </button>
+            <button id="tombol-jeda-animasi" class="tombol-animasi sekunder" type="button" disabled>
+              Jeda
+            </button>
+            <button id="tombol-ulangi-animasi" class="tombol-animasi garis" type="button" disabled>
+              Ulangi
+            </button>
+          </div>
+        </section>
+
+        <!-- Kartu 3: Hasil Rute -->
+        <section id="panel-hasil" class="kartu panel-hasil" aria-label="Hasil rute">
+          <div class="judul-bagian">Hasil Rute</div>
+
+          <!-- Urutan kunjungan ringkas berbentuk chip berpanah -->
+          <div id="chip-urutan" class="chip-urutan"></div>
+
+          <!-- Daftar kartu per ruas -->
+          <div id="daftar-ruas-hasil" class="daftar-ruas-hasil"></div>
+
+          <!-- Ringkasan total jarak & waktu motor -->
+          <div class="kotak-total-hasil">
+            <div>
+              <div class="label-total">Total Jarak Tempuh</div>
+              <div id="nilai-waktu-tempuh" class="sublabel-waktu">Perkiraan motor: 0 mnt</div>
+            </div>
+            <div id="nilai-total-jarak" class="angka-total-besar">0 m</div>
+          </div>
+
+          <!-- Satu baris perbandingan dengan mode lainnya -->
+          <div id="baris-perbandingan" class="baris-perbandingan"></div>
+        </section>
+      </div>
+    </aside>
+
+    <!-- Area peta memenuhi sisi kanan (di HP memenuhi seluruh layar) -->
+    <main class="area-peta">
+      <div id="peta"></div>
+
+      <!-- Tombol bulat kecil & panel di kanan atas untuk menjelajahi jaringan jalan -->
+      <button
+        id="tombol-jelajah"
+        class="tombol-jelajah"
+        type="button"
+        aria-expanded="false"
+      >
+        <span class="ikon-jelajah"></span>
+        <span>Jelajahi jaringan jalan</span>
+      </button>
+
+      <aside id="panel-jelajah" class="panel-jelajah tersembunyi" aria-label="Jelajahi jaringan jalan">
+        <div class="kepala-jelajah">
+          <div>
+            <div class="judul-jelajah">Jelajahi jaringan jalan</div>
+            <div id="info-titik-jelajah" class="subjudul-jelajah">
+              Mulai dari: Bundaran ITS
+            </div>
+          </div>
+          <button id="tutup-jelajah" class="tombol-hapus" type="button" aria-label="Tutup panel">
+            &times;
+          </button>
+        </div>
+
+        <div class="grup-tombol-jelajah">
+          <button id="tombol-bfs" class="tombol-jelajah-aksi" type="button">
+            Telusuri menyebar (BFS)
+          </button>
+          <button id="tombol-dfs" class="tombol-jelajah-aksi" type="button">
+            Telusuri mendalam (DFS)
+          </button>
+          <button id="tombol-pohon" class="tombol-jelajah-aksi" type="button">
+            Pohon rute
+          </button>
+        </div>
+
+        <div id="isi-jelajah" class="isi-jelajah tersembunyi"></div>
+
+        <button id="tombol-bersih-jelajah" class="tombol-bersih-jelajah tersembunyi" type="button">
+          Hentikan &amp; bersihkan tanda
+        </button>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Notifikasi ramah di bawah layar (tanpa memakai alert) -->
+  <div id="notifikasi" class="notifikasi tersembunyi" role="alert"></div>
+
+  <!-- Urutan script: Leaflet -> data -> algoritma -> app -->
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/algoritma.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
