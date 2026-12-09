@@ -59,7 +59,7 @@ const DAFTAR_LOKASI = [
     lng: 112.78616
   },
 
-  // --- 5 Titik Penghubung (Persimpangan / Gerbang) ---
+  // --- 4 Titik Penghubung (Persimpangan / Gerbang) ---
   {
     id: "bundaran_its",
     nama: "Bundaran ITS",
@@ -73,13 +73,6 @@ const DAFTAR_LOKASI = [
     kategori: "Penghubung",
     lat: -7.28790,
     lng: 112.79080
-  },
-  {
-    id: "simpang_perumdos",
-    nama: "Simpang Perumdos ITS",
-    kategori: "Penghubung",
-    lat: -7.28380,
-    lng: 112.79160
   },
   {
     id: "simpang_rektorat",
@@ -104,14 +97,11 @@ const DAFTAR_JALAN = [
   ["puncak_kertajaya", "simpang_arh_kertajaya"],
   ["simpang_arh_kertajaya", "sakinah"],
   ["simpang_arh_kertajaya", "bundaran_its"],
-  ["simpang_arh_kertajaya", "simpang_perumdos"],
   ["sakinah", "tower_2"],
   ["sakinah", "its_point"],
-  ["bundaran_its", "simpang_perumdos"],
   ["bundaran_its", "j_one"],
-  ["simpang_perumdos", "j_one"],
   ["j_one", "simpang_rektorat"],
-  ["simpang_perumdos", "simpang_danau8"],
+  ["simpang_rektorat", "simpang_danau8"],
   ["simpang_rektorat", "kantin_pusat"],
   ["simpang_rektorat", "tower_1"],
   ["kantin_pusat", "tower_1"],

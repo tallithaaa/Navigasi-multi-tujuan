@@ -48,16 +48,16 @@ Titik awal ITS Point, tujuan J One, Tower 2 ITS, dan Sakinah.
 Mode rute tercepat (greedy):
 1. ITS Point ke Tower 2 ITS = 418 m (lebih dekat daripada ke J One yang 496 m)
 2. Tower 2 ITS ke Sakinah = 586 m
-3. Sakinah ke J One = 1.285 m, karena harus balik lagi ke utara
+3. Sakinah ke J One = 1.236 m, karena harus balik lagi ke utara
 
-Total 2.289 m.
+Total 2.240 m.
 
 Kalau urutannya J One, Tower 2 ITS, lalu Sakinah:
 1. ITS Point ke J One = 496 m
-2. J One ke Tower 2 ITS = 699 m
+2. J One ke Tower 2 ITS = 650 m
 3. Tower 2 ITS ke Sakinah = 586 m
 
-Total 1.781 m.
+Total 1.732 m.
 
 Jadi di kasus ini greedy malah 508 m lebih jauh. Greedy cepat dan sederhana, tapi tidak selalu menghasilkan rute terpendek. Untuk mendapat rute yang benar-benar paling pendek, semua kemungkinan urutan harus dicoba (masalah ini dikenal sebagai Travelling Salesman Problem).
 

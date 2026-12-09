@@ -7,15 +7,15 @@ const KECEPATAN_MOTOR_KM_PER_JAM = 20;
 // Kecepatan visual animasi motor di peta (meter per detik) agar nyaman diamati
 const KECEPATAN_ANIMASI_METER_PER_DETIK = 180;
 
-// Warna berbeda untuk setiap ruas rute agar mudah dibedakan di peta dan kartu ruas
+// Warna berbeda untuk setiap ruas rute (cukup tua agar tetap jelas di atas peta)
 const WARNA_RUAS = [
-  "#0d9488",
-  "#2563eb",
-  "#d97706",
-  "#db2777",
-  "#7c3aed",
-  "#dc2626",
-  "#059669"
+  "#d9467a",
+  "#6e8636",
+  "#8e7a83",
+  "#b83260",
+  "#4f6f42",
+  "#a85c78",
+  "#5c4d55"
 ];
 
 // Variabel keadaan (state) aplikasi
@@ -251,7 +251,7 @@ function perbaruiTampilanKontrolAnimasi() {
 
   if (statusAnimasi === "siap") {
     lencana.textContent = "Siap berangkat";
-    tombolMulai.disabled = false;
+    tombolMulai.disabled = hasilRuteAktif === null;
     tombolJeda.disabled = true;
     tombolJeda.textContent = "Jeda";
     tombolUlangi.disabled = true;
@@ -297,10 +297,10 @@ function resetAnimasiMotor() {
   perbaruiTampilanKontrolAnimasi();
 }
 
-// Menghapus gambar rute dan menyembunyikan panel hasil jika input berubah
+// Menghapus gambar rute dan menyembunyikan wadah hasil (animasi + hasil rute) jika input berubah
 function bersihkanHasilRute() {
-  resetAnimasiMotor();
   hasilRuteAktif = null;
+  resetAnimasiMotor();
   if (grupRute !== null) {
     grupRute.clearLayers();
   }
@@ -600,7 +600,7 @@ function buatChipLokasi(teksLencana, kelasLencana, namaLokasi) {
   return chip;
 }
 
-// Menampilkan panel hasil berisi chip urutan, kartu ruas, total jarak, waktu, & perbandingan
+// Menampilkan wadah hasil (Animasi Kendaraan + 3. Hasil rute)
 function tampilkanPanelHasil(hasilAktif, hasilPembanding) {
   const wadahHasil = document.getElementById("wadah-hasil");
   const wadahChip = document.getElementById("chip-urutan");
@@ -712,6 +712,7 @@ function hitungDanTampilkanRute() {
   }
 
   hasilRuteAktif = hasilAktif;
+  perbaruiTampilanKontrolAnimasi();
   gambarRuteDiPeta(hasilAktif);
   perbaruiSemuaMarker();
   tampilkanPanelHasil(hasilAktif, hasilPembanding);
@@ -1075,7 +1076,6 @@ function pasangInteraksiAntarmuka() {
   });
 
   document.getElementById("tombol-jelajah").addEventListener("click", togglePanelJelajah);
-  document.getElementById("tutup-jelajah").addEventListener("click", togglePanelJelajah);
   document.getElementById("tombol-bfs").addEventListener("click", function () {
     jalankanAnimasiPenelusuran("bfs");
   });

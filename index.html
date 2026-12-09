@@ -9,14 +9,14 @@
   <link
     rel="icon"
     type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%230d9488'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23ffffff'/%3E%3C/svg%3E"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23d9467a'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23f8f3e6'/%3E%3C/svg%3E"
   />
 
-  <!-- Font Inter agar tampilan bersih dan modern -->
+  <!-- Font Nunito yang bulat dan ramah dari Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap"
     rel="stylesheet"
   />
 
@@ -31,19 +31,116 @@
 </head>
 <body>
   <div class="wadah-utama">
-    <!-- Panel kiri berisi kartu pemilihan titik, kontrol animasi, dan hasil rute -->
+    <!-- Panel kiri berisi hiasan bunga dekoratif di belakang kartu -->
     <aside id="panel-kiri" class="panel-kiri" aria-label="Panel navigasi">
-      <!-- Kartu 1: Pemilihan Titik Awal, Tujuan, Mode, dan Tombol Cari -->
-      <section id="kartu-rute" class="kartu">
-        <div class="kepala-kartu">
-          <div class="merek-aplikasi">
-            <span class="ikon-merek"></span>
-            <span class="nama-aplikasi">JalurKita</span>
-          </div>
-          <button id="tombol-ulang" class="tombol-ulang" type="button">Ulang</button>
+      <!-- Hiasan bunga SVG di belakang kartu (pointer-events: none) -->
+      <div class="lapisan-hiasan-bunga" aria-hidden="true">
+        <!-- Pojok kanan atas: rangkaian bunga pink besar dengan sulur hijau -->
+        <svg class="hiasan-pojok-kanan-atas" viewBox="0 0 180 180" fill="none">
+          <path d="M170,10 C130,30 120,75 88,95 C65,110 42,102 25,118" stroke="#9bb35a" stroke-width="2.4" stroke-linecap="round" />
+          <path d="M132,38 C115,18 92,28 96,46 C100,60 118,52 114,40" stroke="#9bb35a" stroke-width="1.8" stroke-linecap="round" />
+          <path d="M148,72 C164,90 152,118 134,112 C122,108 128,94 138,96" stroke="#9bb35a" stroke-width="1.8" stroke-linecap="round" />
+          <!-- Bunga pink besar -->
+          <g transform="translate(126,56)">
+            <ellipse cx="0" cy="-22" rx="14" ry="20" fill="#f4c2d0" stroke="#d9467a" stroke-width="1.3" />
+            <ellipse cx="21" cy="-7" rx="14" ry="20" transform="rotate(72 21 -7)" fill="#f4c2d0" stroke="#d9467a" stroke-width="1.3" />
+            <ellipse cx="13" cy="18" rx="14" ry="20" transform="rotate(144 13 18)" fill="#f4c2d0" stroke="#d9467a" stroke-width="1.3" />
+            <ellipse cx="-13" cy="18" rx="14" ry="20" transform="rotate(-144 -13 18)" fill="#f4c2d0" stroke="#d9467a" stroke-width="1.3" />
+            <ellipse cx="-21" cy="-7" rx="14" ry="20" transform="rotate(-72 -21 -7)" fill="#f4c2d0" stroke="#d9467a" stroke-width="1.3" />
+            <path d="M0,-6 L0,-18 M5,-4 L14,-10 M4,5 L10,14 M-4,5 L-10,14 M-5,-4 L-14,-10" stroke="#d9467a" stroke-width="1" stroke-linecap="round" />
+            <circle cx="0" cy="0" r="8" fill="#d9467a" />
+            <circle cx="-2" cy="-2" r="2.2" fill="#eee38a" />
+          </g>
+          <!-- Kuncup kecil -->
+          <g transform="translate(76,102)">
+            <circle cx="0" cy="-7" r="6" fill="#f4c2d0" stroke="#d9467a" stroke-width="1" />
+            <circle cx="7" cy="0" r="6" fill="#f4c2d0" stroke="#d9467a" stroke-width="1" />
+            <circle cx="0" cy="7" r="6" fill="#f4c2d0" stroke="#d9467a" stroke-width="1" />
+            <circle cx="-7" cy="0" r="6" fill="#f4c2d0" stroke="#d9467a" stroke-width="1" />
+            <circle cx="0" cy="0" r="3.5" fill="#d9467a" />
+          </g>
+        </svg>
+
+        <!-- Sepanjang tepi kanan panel: sulur hijau merambat dengan bunga kecil -->
+        <svg class="hiasan-tepi-kanan" viewBox="0 0 60 600" preserveAspectRatio="none" fill="none">
+          <path d="M48,0 C22,65 55,130 30,195 C10,250 52,315 28,380 C8,445 50,515 32,600" stroke="#9bb35a" stroke-width="2" stroke-linecap="round" />
+          <path d="M35,145 C14,132 10,152 24,158" stroke="#9bb35a" stroke-width="1.5" stroke-linecap="round" />
+          <path d="M32,335 C12,322 8,342 22,348" stroke="#9bb35a" stroke-width="1.5" stroke-linecap="round" />
+          <g transform="translate(26,195)">
+            <circle cx="0" cy="-7" r="5" fill="#f4c2d0" stroke="#d9467a" stroke-width="1" />
+            <circle cx="7" cy="0" r="5" fill="#f4c2d0" stroke="#d9467a" stroke-width="1" />
+            <circle cx="0" cy="7" r="5" fill="#f4c2d0" stroke="#d9467a" stroke-width="1" />
+            <circle cx="-7" cy="0" r="5" fill="#f4c2d0" stroke="#d9467a" stroke-width="1" />
+            <circle cx="0" cy="0" r="3" fill="#d9467a" />
+          </g>
+          <g transform="translate(28,380)">
+            <circle cx="0" cy="-6" r="4.5" fill="#eee38a" stroke="#9bb35a" stroke-width="0.9" />
+            <circle cx="6" cy="0" r="4.5" fill="#eee38a" stroke="#9bb35a" stroke-width="0.9" />
+            <circle cx="0" cy="6" r="4.5" fill="#eee38a" stroke="#9bb35a" stroke-width="0.9" />
+            <circle cx="-6" cy="0" r="4.5" fill="#eee38a" stroke="#9bb35a" stroke-width="0.9" />
+            <circle cx="0" cy="0" r="2.5" fill="#d9467a" />
+          </g>
+        </svg>
+
+        <!-- Pojok kiri bawah: rangkaian bunga pink + bunga kuning kecil -->
+        <svg class="hiasan-pojok-kiri-bawah" viewBox="0 0 180 150" fill="none">
+          <path d="M8,142 C42,115 68,85 112,92 C140,96 155,118 168,136" stroke="#9bb35a" stroke-width="2.2" stroke-linecap="round" />
+          <path d="M48,108 C36,84 58,72 68,88 C74,98 62,108 54,100" stroke="#9bb35a" stroke-width="1.7" stroke-linecap="round" />
+          <!-- Bunga pink -->
+          <g transform="translate(46,108)">
+            <ellipse cx="0" cy="-16" rx="10" ry="15" fill="#f4c2d0" stroke="#d9467a" stroke-width="1.2" />
+            <ellipse cx="15" cy="-5" rx="10" ry="15" transform="rotate(72 15 -5)" fill="#f4c2d0" stroke="#d9467a" stroke-width="1.2" />
+            <ellipse cx="10" cy="13" rx="10" ry="15" transform="rotate(144 10 13)" fill="#f4c2d0" stroke="#d9467a" stroke-width="1.2" />
+            <ellipse cx="-10" cy="13" rx="10" ry="15" transform="rotate(-144 -10 13)" fill="#f4c2d0" stroke="#d9467a" stroke-width="1.2" />
+            <ellipse cx="-15" cy="-5" rx="10" ry="15" transform="rotate(-72 -15 -5)" fill="#f4c2d0" stroke="#d9467a" stroke-width="1.2" />
+            <circle cx="0" cy="0" r="6" fill="#d9467a" />
+          </g>
+          <!-- Bunga kuning kecil -->
+          <g transform="translate(116,94)">
+            <circle cx="0" cy="-9" r="6" fill="#eee38a" stroke="#9bb35a" stroke-width="1" />
+            <circle cx="9" cy="-2" r="6" fill="#eee38a" stroke="#9bb35a" stroke-width="1" />
+            <circle cx="5" cy="8" r="6" fill="#eee38a" stroke="#9bb35a" stroke-width="1" />
+            <circle cx="-5" cy="8" r="6" fill="#eee38a" stroke="#9bb35a" stroke-width="1" />
+            <circle cx="-9" cy="-2" r="6" fill="#eee38a" stroke="#9bb35a" stroke-width="1" />
+            <circle cx="0" cy="0" r="3.2" fill="#d9467a" />
+          </g>
+        </svg>
+      </div>
+
+      <!-- Header: latar pink pastel lembut dengan satu bunga kecil di samping nama aplikasi -->
+      <header class="header-panel">
+        <div class="merek-aplikasi">
+          <svg class="bunga-header" viewBox="0 0 32 32" aria-hidden="true">
+            <circle cx="16" cy="7" r="5" fill="#ffffff" stroke="#d9467a" stroke-width="1.3" />
+            <circle cx="24" cy="13" r="5" fill="#ffffff" stroke="#d9467a" stroke-width="1.3" />
+            <circle cx="21" cy="23" r="5" fill="#ffffff" stroke="#d9467a" stroke-width="1.3" />
+            <circle cx="11" cy="23" r="5" fill="#ffffff" stroke="#d9467a" stroke-width="1.3" />
+            <circle cx="8" cy="13" r="5" fill="#ffffff" stroke="#d9467a" stroke-width="1.3" />
+            <circle cx="16" cy="16" r="4.2" fill="#d9467a" />
+            <circle cx="15" cy="15" r="1.4" fill="#eee38a" />
+          </svg>
+          <span class="nama-aplikasi">JalurKita</span>
+        </div>
+        <p class="subjudul-aplikasi">Rute ke banyak tujuan di sekitar ITS Sukolilo</p>
+      </header>
+
+      <!-- Kartu 1. Pilih titik -->
+      <section id="kartu-pilih-titik" class="kartu">
+        <div class="judul-bagian">1. Pilih titik</div>
+
+        <!-- Kotak pencarian lokasi dengan saran otomatis -->
+        <div class="area-cari">
+          <input
+            id="input-cari"
+            class="input-cari"
+            type="text"
+            placeholder="Cari lokasi untuk ditambah..."
+            autocomplete="off"
+          />
+          <div id="daftar-saran" class="daftar-saran tersembunyi"></div>
         </div>
 
-        <!-- Daftar titik awal dan tujuan dengan garis putus-putus penghubung -->
+        <!-- Titik awal (lingkaran "S") & daftar tujuan bernomor dengan tombol × -->
         <div class="daftar-titik">
           <div class="baris-titik baris-awal">
             <div class="kolom-ikon">
@@ -69,20 +166,12 @@
 
           <div id="wadah-daftar-tujuan" class="wadah-daftar-tujuan"></div>
         </div>
+      </section>
 
-        <!-- Kotak pencarian lokasi dengan saran otomatis -->
-        <div class="area-cari">
-          <input
-            id="input-cari"
-            class="input-cari"
-            type="text"
-            placeholder="Cari lokasi untuk ditambah..."
-            autocomplete="off"
-          />
-          <div id="daftar-saran" class="daftar-saran tersembunyi"></div>
-        </div>
+      <!-- Kartu 2. Pilih mode -->
+      <section id="kartu-pilih-mode" class="kartu">
+        <div class="judul-bagian">2. Pilih mode</div>
 
-        <!-- Pilihan mode navigasi berbentuk segmented pill -->
         <div class="pilihan-mode" role="group" aria-label="Pilih cara pengurutan rute">
           <button
             id="mode-urutan"
@@ -98,29 +187,31 @@
             type="button"
             data-mode="greedy"
           >
-            Rute tercepat (otomatis)
+            Rute tercepat
           </button>
         </div>
 
-        <div class="aksi-kartu">
+        <!-- Dua tombol sejajar: Hitung Rute (lebih lebar) dan Reset (lebih kecil) -->
+        <div class="baris-tombol-aksi">
           <button id="tombol-cari-rute" class="tombol-utama" type="button">
-            Cari rute
+            Hitung Rute
+          </button>
+          <button id="tombol-ulang" class="tombol-reset" type="button">
+            Reset
           </button>
         </div>
       </section>
 
-      <!-- Wadah bawah untuk kartu animasi + hasil rute (di HP menjadi bottom sheet) -->
+      <!-- Wadah hasil: hanya muncul SETELAH rute dihitung -->
       <div id="wadah-hasil" class="wadah-hasil tersembunyi">
-        <div class="pegangan-sheet" aria-hidden="true"></div>
-
-        <!-- Kartu 2: Kontrol Animasi Kendaraan -->
+        <!-- Kartu Animasi Kendaraan -->
         <section id="kartu-animasi" class="kartu kartu-animasi" aria-label="Animasi kendaraan">
           <div class="kepala-animasi">
             <span class="judul-bagian">Animasi Kendaraan</span>
             <span id="status-animasi" class="lencana-status">Siap berangkat</span>
           </div>
           <div class="grup-tombol-animasi">
-            <button id="tombol-mulai-animasi" class="tombol-animasi utama" type="button">
+            <button id="tombol-mulai-animasi" class="tombol-animasi utama" type="button" disabled>
               Mulai Animasi
             </button>
             <button id="tombol-jeda-animasi" class="tombol-animasi sekunder" type="button" disabled>
@@ -132,17 +223,17 @@
           </div>
         </section>
 
-        <!-- Kartu 3: Hasil Rute -->
+        <!-- Kartu 3. Hasil rute -->
         <section id="panel-hasil" class="kartu panel-hasil" aria-label="Hasil rute">
-          <div class="judul-bagian">Hasil Rute</div>
+          <div class="judul-bagian">3. Hasil rute</div>
 
-          <!-- Urutan kunjungan ringkas berbentuk chip berpanah -->
+          <!-- a. Urutan kunjungan sebagai chip -->
           <div id="chip-urutan" class="chip-urutan"></div>
 
-          <!-- Daftar kartu per ruas -->
+          <!-- b. Daftar ruas dengan strip warna di kiri -->
           <div id="daftar-ruas-hasil" class="daftar-ruas-hasil"></div>
 
-          <!-- Ringkasan total jarak & waktu motor -->
+          <!-- c. Kotak total jarak berwarna gelap dengan angka besar di kanan -->
           <div class="kotak-total-hasil">
             <div>
               <div class="label-total">Total Jarak Tempuh</div>
@@ -151,58 +242,158 @@
             <div id="nilai-total-jarak" class="angka-total-besar">0 m</div>
           </div>
 
-          <!-- Satu baris perbandingan dengan mode lainnya -->
+          <!-- d. Kotak catatan perbandingan dengan mode lain (border kiri berwarna) -->
           <div id="baris-perbandingan" class="baris-perbandingan"></div>
         </section>
       </div>
+
+      <!-- Kartu Jelajahi jaringan jalan (BFS, DFS, Pohon) di paling bawah panel kiri -->
+      <section class="kartu kartu-jelajah" aria-label="Jelajahi jaringan jalan">
+        <button
+          id="tombol-jelajah"
+          class="tombol-jelajah"
+          type="button"
+          aria-expanded="false"
+        >
+          <span class="judul-jelajah-baris">
+            <span class="ikon-jelajah"></span>
+            <span>Jelajahi jaringan jalan</span>
+          </span>
+          <span class="panah-jelajah" aria-hidden="true">&#9662;</span>
+        </button>
+
+        <div id="panel-jelajah" class="panel-jelajah tersembunyi">
+          <div id="info-titik-jelajah" class="subjudul-jelajah">
+            Mulai dari: Bundaran ITS
+          </div>
+
+          <div class="grup-tombol-jelajah">
+            <button id="tombol-bfs" class="tombol-jelajah-aksi" type="button">
+              Telusuri menyebar (BFS)
+            </button>
+            <button id="tombol-dfs" class="tombol-jelajah-aksi" type="button">
+              Telusuri mendalam (DFS)
+            </button>
+            <button id="tombol-pohon" class="tombol-jelajah-aksi" type="button">
+              Pohon rute
+            </button>
+          </div>
+
+          <div id="isi-jelajah" class="isi-jelajah tersembunyi"></div>
+
+          <button id="tombol-bersih-jelajah" class="tombol-bersih-jelajah tersembunyi" type="button">
+            Hentikan &amp; bersihkan tanda
+          </button>
+        </div>
+      </section>
     </aside>
 
-    <!-- Area peta memenuhi sisi kanan (di HP memenuhi seluruh layar) -->
+    <!-- Peta di kanan memenuhi sisa layar (hanya kontrol zoom + hiasan bunga pojok kanan atas) -->
     <main class="area-peta">
       <div id="peta"></div>
 
-      <!-- Tombol bulat kecil & panel di kanan atas untuk menjelajahi jaringan jalan -->
-      <button
-        id="tombol-jelajah"
-        class="tombol-jelajah"
-        type="button"
-        aria-expanded="false"
+      <!-- Hiasan bunga SVG di pojok kanan atas peta (tidak menghalangi klik peta) -->
+      <svg
+        class="hiasan-peta-kanan-atas"
+        viewBox="0 0 260 260"
+        fill="none"
+        aria-hidden="true"
       >
-        <span class="ikon-jelajah"></span>
-        <span>Jelajahi jaringan jalan</span>
-      </button>
+        <!-- Sulur hijau melengkung menjuntai dari pojok kanan atas -->
+        <path
+          d="M255,6 C205,20 190,68 148,92 C112,112 88,92 62,118 C46,134 38,154 24,168"
+          stroke="#9bb35a"
+          stroke-width="2.6"
+          stroke-linecap="round"
+        />
+        <path
+          d="M232,12 C228,62 198,105 212,155 C222,190 198,218 208,248"
+          stroke="#9bb35a"
+          stroke-width="2.4"
+          stroke-linecap="round"
+        />
+        <!-- Sulur spiral kecil -->
+        <path
+          d="M148,92 C132,76 112,92 124,108 C134,120 148,108 138,98"
+          stroke="#9bb35a"
+          stroke-width="1.8"
+          stroke-linecap="round"
+        />
+        <path
+          d="M210,148 C188,142 182,164 198,168 C210,170 212,156 202,156"
+          stroke="#9bb35a"
+          stroke-width="1.8"
+          stroke-linecap="round"
+        />
+        <!-- Daun / ranting kecil -->
+        <path
+          d="M185,54 C172,36 154,44 162,60 C168,70 180,62 185,54 Z"
+          fill="#9bb35a"
+          fill-opacity="0.35"
+          stroke="#9bb35a"
+          stroke-width="1.4"
+        />
+        <path
+          d="M222,112 C240,104 246,122 232,128 C222,132 218,120 222,112 Z"
+          fill="#9bb35a"
+          fill-opacity="0.35"
+          stroke="#9bb35a"
+          stroke-width="1.4"
+        />
 
-      <aside id="panel-jelajah" class="panel-jelajah tersembunyi" aria-label="Jelajahi jaringan jalan">
-        <div class="kepala-jelajah">
-          <div>
-            <div class="judul-jelajah">Jelajahi jaringan jalan</div>
-            <div id="info-titik-jelajah" class="subjudul-jelajah">
-              Mulai dari: Bundaran ITS
-            </div>
-          </div>
-          <button id="tutup-jelajah" class="tombol-hapus" type="button" aria-label="Tutup panel">
-            &times;
-          </button>
-        </div>
+        <!-- Bunga pink besar 1 (kelopak panjang ala sketsa cat air) -->
+        <g transform="translate(205,58) rotate(-14)">
+          <ellipse cx="0" cy="-26" rx="12" ry="24" fill="#f4c2d0" stroke="#d9467a" stroke-width="1.4" />
+          <ellipse cx="25" cy="-8" rx="12" ry="24" transform="rotate(72 25 -8)" fill="#f4c2d0" stroke="#d9467a" stroke-width="1.4" />
+          <ellipse cx="15" cy="21" rx="12" ry="24" transform="rotate(144 15 21)" fill="#f4c2d0" stroke="#d9467a" stroke-width="1.4" />
+          <ellipse cx="-15" cy="21" rx="12" ry="24" transform="rotate(-144 -15 21)" fill="#f4c2d0" stroke="#d9467a" stroke-width="1.4" />
+          <ellipse cx="-25" cy="-8" rx="12" ry="24" transform="rotate(-72 -25 -8)" fill="#f4c2d0" stroke="#d9467a" stroke-width="1.4" />
+          <path
+            d="M0,-7 L0,-20 M6,-4 L16,-11 M5,5 L12,16 M-5,5 L-12,16 M-6,-4 L-16,-11"
+            stroke="#d9467a"
+            stroke-width="1.1"
+            stroke-linecap="round"
+          />
+          <circle cx="0" cy="0" r="8.5" fill="#d9467a" />
+          <circle cx="-2.2" cy="-2.2" r="2.3" fill="#eee38a" />
+        </g>
 
-        <div class="grup-tombol-jelajah">
-          <button id="tombol-bfs" class="tombol-jelajah-aksi" type="button">
-            Telusuri menyebar (BFS)
-          </button>
-          <button id="tombol-dfs" class="tombol-jelajah-aksi" type="button">
-            Telusuri mendalam (DFS)
-          </button>
-          <button id="tombol-pohon" class="tombol-jelajah-aksi" type="button">
-            Pohon rute
-          </button>
-        </div>
+        <!-- Bunga pink 2 (kelopak panjang lebih ramping) -->
+        <g transform="translate(128,62) rotate(18)">
+          <ellipse cx="0" cy="-20" rx="9" ry="18" fill="#f4c2d0" stroke="#d9467a" stroke-width="1.3" />
+          <ellipse cx="19" cy="-6" rx="9" ry="18" transform="rotate(72 19 -6)" fill="#f4c2d0" stroke="#d9467a" stroke-width="1.3" />
+          <ellipse cx="12" cy="16" rx="9" ry="18" transform="rotate(144 12 16)" fill="#f4c2d0" stroke="#d9467a" stroke-width="1.3" />
+          <ellipse cx="-12" cy="16" rx="9" ry="18" transform="rotate(-144 -12 16)" fill="#f4c2d0" stroke="#d9467a" stroke-width="1.3" />
+          <ellipse cx="-19" cy="-6" rx="9" ry="18" transform="rotate(-72 -19 -6)" fill="#f4c2d0" stroke="#d9467a" stroke-width="1.3" />
+          <path
+            d="M0,-5 L0,-14 M4,-3 L11,-8 M3,4 L8,11 M-3,4 L-8,11 M-4,-3 L-11,-8"
+            stroke="#d9467a"
+            stroke-width="1"
+            stroke-linecap="round"
+          />
+          <circle cx="0" cy="0" r="6.5" fill="#d9467a" />
+        </g>
 
-        <div id="isi-jelajah" class="isi-jelajah tersembunyi"></div>
+        <!-- Bunga pink 3 (menjuntai di sisi kanan) -->
+        <g transform="translate(212,175) rotate(-8)">
+          <ellipse cx="0" cy="-18" rx="8.5" ry="16" fill="#f4c2d0" stroke="#d9467a" stroke-width="1.2" />
+          <ellipse cx="17" cy="-5" rx="8.5" ry="16" transform="rotate(72 17 -5)" fill="#f4c2d0" stroke="#d9467a" stroke-width="1.2" />
+          <ellipse cx="10" cy="14" rx="8.5" ry="16" transform="rotate(144 10 14)" fill="#f4c2d0" stroke="#d9467a" stroke-width="1.2" />
+          <ellipse cx="-10" cy="14" rx="8.5" ry="16" transform="rotate(-144 -10 14)" fill="#f4c2d0" stroke="#d9467a" stroke-width="1.2" />
+          <ellipse cx="-17" cy="-5" rx="8.5" ry="16" transform="rotate(-72 -17 -5)" fill="#f4c2d0" stroke="#d9467a" stroke-width="1.2" />
+          <circle cx="0" cy="0" r="5.8" fill="#d9467a" />
+        </g>
 
-        <button id="tombol-bersih-jelajah" class="tombol-bersih-jelajah tersembunyi" type="button">
-          Hentikan &amp; bersihkan tanda
-        </button>
-      </aside>
+        <!-- Satu bunga kuning kecil -->
+        <g transform="translate(76,124)">
+          <circle cx="0" cy="-9" r="6" fill="#eee38a" stroke="#9bb35a" stroke-width="1.1" />
+          <circle cx="9" cy="-2" r="6" fill="#eee38a" stroke="#9bb35a" stroke-width="1.1" />
+          <circle cx="5" cy="8" r="6" fill="#eee38a" stroke="#9bb35a" stroke-width="1.1" />
+          <circle cx="-5" cy="8" r="6" fill="#eee38a" stroke="#9bb35a" stroke-width="1.1" />
+          <circle cx="-9" cy="-2" r="6" fill="#eee38a" stroke="#9bb35a" stroke-width="1.1" />
+          <circle cx="0" cy="0" r="3.4" fill="#d9467a" />
+        </g>
+      </svg>
     </main>
   </div>
 

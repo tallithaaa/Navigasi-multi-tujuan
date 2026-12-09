@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="220" viewBox="0 0 220 220">
+  <!-- Pola sulur hijau tipis dan bunga kecil samar untuk latar panel krem -->
+  <g fill="none" stroke="#9bb35a" stroke-width="1.6" stroke-linecap="round" opacity="0.22">
+    <path d="M12,35 C45,10 85,55 120,25 C150,0 185,35 210,18" />
+    <path d="M8,145 C40,120 70,175 112,148 C148,125 180,165 212,140" />
+    <path d="M55,20 C42,58 75,85 52,122 C35,152 68,185 48,210" />
+    <path d="M165,12 C182,52 145,88 172,128 C190,155 155,190 175,212" />
+    <!-- Sulur spiral kecil -->
+    <path d="M90,72 c8,-8 18,2 10,12 c-6,8 -16,0 -10,-8" />
+    <path d="M135,180 c8,-8 18,2 10,12 c-6,8 -16,0 -10,-8" />
+  </g>
+
+  <!-- Bunga pink kecil 1 -->
+  <g transform="translate(52,55)" opacity="0.24">
+    <circle cx="0" cy="-9" r="6" fill="#f4c2d0" stroke="#d9467a" stroke-width="0.9" />
+    <circle cx="9" cy="-2" r="6" fill="#f4c2d0" stroke="#d9467a" stroke-width="0.9" />
+    <circle cx="5" cy="8" r="6" fill="#f4c2d0" stroke="#d9467a" stroke-width="0.9" />
+    <circle cx="-5" cy="8" r="6" fill="#f4c2d0" stroke="#d9467a" stroke-width="0.9" />
+    <circle cx="-9" cy="-2" r="6" fill="#f4c2d0" stroke="#d9467a" stroke-width="0.9" />
+    <circle cx="0" cy="0" r="3.5" fill="#d9467a" />
+  </g>
+
+  <!-- Bunga kuning kecil 1 -->
+  <g transform="translate(162,78)" opacity="0.25">
+    <circle cx="0" cy="-7" r="4.5" fill="#eee38a" stroke="#9bb35a" stroke-width="0.8" />
+    <circle cx="7" cy="-1" r="4.5" fill="#eee38a" stroke="#9bb35a" stroke-width="0.8" />
+    <circle cx="4" cy="6" r="4.5" fill="#eee38a" stroke="#9bb35a" stroke-width="0.8" />
+    <circle cx="-4" cy="6" r="4.5" fill="#eee38a" stroke="#9bb35a" stroke-width="0.8" />
+    <circle cx="-7" cy="-1" r="4.5" fill="#eee38a" stroke="#9bb35a" stroke-width="0.8" />
+    <circle cx="0" cy="0" r="2.5" fill="#d9467a" />
+  </g>
+
+  <!-- Bunga pink kecil 2 -->
+  <g transform="translate(120,145)" opacity="0.2">
+    <circle cx="0" cy="-8" r="5.5" fill="#f4c2d0" stroke="#d9467a" stroke-width="0.8" />
+    <circle cx="8" cy="-2" r="5.5" fill="#f4c2d0" stroke="#d9467a" stroke-width="0.8" />
+    <circle cx="5" cy="7" r="5.5" fill="#f4c2d0" stroke="#d9467a" stroke-width="0.8" />
+    <circle cx="-5" cy="7" r="5.5" fill="#f4c2d0" stroke="#d9467a" stroke-width="0.8" />
+    <circle cx="-8" cy="-2" r="5.5" fill="#f4c2d0" stroke="#d9467a" stroke-width="0.8" />
+    <circle cx="0" cy="0" r="3" fill="#d9467a" />
+  </g>
+
+  <!-- Bunga kuning kecil 2 -->
+  <g transform="translate(42,182)" opacity="0.23">
+    <circle cx="0" cy="-6" r="4" fill="#eee38a" stroke="#9bb35a" stroke-width="0.8" />
+    <circle cx="6" cy="-1" r="4" fill="#eee38a" stroke="#9bb35a" stroke-width="0.8" />
+    <circle cx="3.5" cy="5" r="4" fill="#eee38a" stroke="#9bb35a" stroke-width="0.8" />
+    <circle cx="-3.5" cy="5" r="4" fill="#eee38a" stroke="#9bb35a" stroke-width="0.8" />
+    <circle cx="-6" cy="-1" r="4" fill="#eee38a" stroke="#9bb35a" stroke-width="0.8" />
+    <circle cx="0" cy="0" r="2.2" fill="#d9467a" />
+  </g>
+</svg>

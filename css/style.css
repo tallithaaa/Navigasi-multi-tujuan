@@ -1,15 +1,13 @@
-/* Variabel warna utama: gradasi hijau tua ke tosca */
+/* Palet warna sketsa bunga & cat air */
 :root {
-  --hijau-tua: #0f5132;
-  --tosca: #0d9488;
-  --hijau-awal: #16a34a;
-  --oranye-tujuan: #f97316;
-  --gradasi-utama: linear-gradient(135deg, #0f5132, #0d9488);
-  --teks-gelap: #1f2937;
-  --teks-redup: #6b7280;
-  --garis-halus: #e5e7eb;
-  --latar-panel: #f8fafc;
-  --bayangan: 0 6px 20px rgba(15, 23, 42, 0.1);
+  --krem: #f8f3e6;
+  --pink-pastel: #f4c2d0;
+  --pink-tua: #d9467a;
+  --hijau-sage: #9bb35a;
+  --kuning-mentega: #eee38a;
+  --mauve: #8e7a83;
+  --teks: #3a2d34;
+  --bayangan: 0 8px 22px rgba(142, 122, 131, 0.14);
 }
 
 * {
@@ -23,30 +21,77 @@ body {
   width: 100%;
   height: 100%;
   overflow: hidden;
-  font-family: "Inter", sans-serif;
-  color: var(--teks-gelap);
-  background-color: #e5e7eb;
+  font-family: "Nunito", sans-serif;
+  color: var(--teks);
+  background-color: var(--krem);
 }
 
-/* Tata letak utama: panel kiri + peta penuh di kanan */
+/* Tata letak utama: panel kiri (±360px) + peta penuh di kanan */
 .wadah-utama {
   display: flex;
   width: 100%;
   height: 100%;
 }
 
+/* Latar panel kiri krem dengan pola sulur & bunga kecil samar */
 .panel-kiri {
-  width: 372px;
+  position: relative;
+  width: 360px;
   flex-shrink: 0;
   height: 100%;
   overflow-y: auto;
-  background-color: var(--latar-panel);
-  border-right: 1px solid var(--garis-halus);
-  padding: 12px;
+  overflow-x: hidden;
+  background-color: var(--krem);
+  background-image: url("hiasan-bunga.svg");
+  background-repeat: repeat;
+  background-size: 220px 220px;
+  border-right: 1px solid rgba(155, 179, 90, 0.35);
+  padding: 14px;
   display: flex;
   flex-direction: column;
   gap: 12px;
-  z-index: 1000;
+}
+
+/* Semua kartu & header berada di atas lapisan hiasan bunga */
+.panel-kiri > *:not(.lapisan-hiasan-bunga) {
+  position: relative;
+  z-index: 2;
+}
+
+/* Wadah hiasan bunga pojok & tepi kanan: di belakang kartu, tidak menghalangi klik */
+.lapisan-hiasan-bunga {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.hiasan-pojok-kanan-atas {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 155px;
+  height: 155px;
+  opacity: 0.78;
+}
+
+.hiasan-tepi-kanan {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 48px;
+  height: 100%;
+  opacity: 0.68;
+}
+
+.hiasan-pojok-kiri-bawah {
+  position: absolute;
+  bottom: -6px;
+  left: -6px;
+  width: 165px;
+  height: 138px;
+  opacity: 0.78;
 }
 
 .area-peta {
@@ -56,77 +101,156 @@ body {
   height: 100%;
 }
 
+/* Peta OSM tanpa filter warna agar jalan tetap terbaca jelas */
 #peta {
   width: 100%;
   height: 100%;
-  z-index: 1;
 }
 
-/* Gaya umum kartu putih rapi */
-.kartu {
-  background-color: #ffffff;
-  border: 1px solid var(--garis-halus);
-  border-radius: 16px;
-  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
-  padding: 14px;
+/* Hiasan bunga SVG di pojok kanan atas peta: di atas peta/garis, di bawah tooltip & popup */
+.hiasan-peta-kanan-atas {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 260px;
+  height: 260px;
+  pointer-events: none;
+  z-index: 620;
+  opacity: 0.9;
+  filter: drop-shadow(0 3px 6px rgba(142, 122, 131, 0.25));
 }
 
-.kepala-kartu {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 10px;
+/* Header: latar pink pastel lembut, bunga kecil, nama aplikasi pink tua tebal */
+.header-panel {
+  background: linear-gradient(135deg, #fbe2e9, var(--pink-pastel));
+  border-radius: 18px;
+  padding: 15px 17px;
+  box-shadow: var(--bayangan);
+  border: 1px solid rgba(255, 255, 255, 0.7);
 }
 
 .merek-aplikasi {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
 }
 
-.ikon-merek {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: var(--gradasi-utama);
-  display: inline-block;
+.bunga-header {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
 }
 
 .nama-aplikasi {
-  font-size: 15px;
-  font-weight: 700;
+  font-size: 20px;
+  font-weight: 800;
   letter-spacing: -0.01em;
-  background: var(--gradasi-utama);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--pink-tua);
 }
 
-.tombol-ulang {
-  border: 1px solid var(--garis-halus);
-  background-color: #f9fafb;
-  color: var(--teks-gelap);
-  font-family: inherit;
-  font-size: 12px;
+.subjudul-aplikasi {
+  margin: 4px 0 0;
+  font-size: 12.5px;
   font-weight: 600;
-  padding: 5px 10px;
-  border-radius: 8px;
-  cursor: pointer;
+  color: var(--teks);
 }
 
-.tombol-ulang:hover {
-  background-color: #f3f4f6;
+/* Kartu putih semi-transparan agar bunga di belakangnya samar terlihat */
+.kartu {
+  background-color: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 18px;
+  box-shadow: var(--bayangan);
+  padding: 14px 15px;
+}
+
+.judul-bagian {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--pink-tua);
+  margin-bottom: 10px;
+}
+
+/* Kotak pencarian lokasi */
+.area-cari {
+  position: relative;
+  margin-bottom: 10px;
+}
+
+.input-cari {
+  width: 100%;
+  padding: 9px 14px;
+  border: 1.5px solid rgba(155, 179, 90, 0.65);
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--teks);
+  background-color: rgba(255, 255, 255, 0.92);
+  outline: none;
+}
+
+.input-cari::placeholder {
+  color: var(--mauve);
+  font-weight: 600;
+}
+
+.input-cari:focus {
+  background-color: #ffffff;
+  border-color: var(--pink-tua);
+}
+
+.daftar-saran {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  background-color: rgba(255, 255, 255, 0.97);
+  border: 1px solid rgba(155, 179, 90, 0.55);
+  border-radius: 16px;
+  box-shadow: var(--bayangan);
+  max-height: 200px;
+  overflow-y: auto;
+  z-index: 1300;
+}
+
+.item-saran {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border-bottom: 1px solid rgba(244, 194, 208, 0.35);
+}
+
+.item-saran:last-child {
+  border-bottom: none;
+}
+
+.item-saran:hover {
+  background-color: rgba(244, 194, 208, 0.38);
+}
+
+.item-saran-kategori {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--mauve);
+  flex-shrink: 0;
 }
 
 /* Daftar titik awal & tujuan */
 .daftar-titik {
   display: flex;
   flex-direction: column;
-  margin-bottom: 8px;
 }
 
 .wadah-daftar-tujuan {
-  max-height: 165px;
+  max-height: 170px;
   overflow-y: auto;
 }
 
@@ -150,10 +274,10 @@ body {
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background-color: var(--hijau-awal);
+  background-color: var(--hijau-sage);
   color: #ffffff;
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 800;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -164,10 +288,10 @@ body {
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background-color: var(--oranye-tujuan);
+  background-color: var(--pink-tua);
   color: #ffffff;
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 800;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -178,7 +302,7 @@ body {
   width: 0;
   flex-grow: 1;
   min-height: 12px;
-  border-left: 2px dashed #cbd5e1;
+  border-left: 2px dashed var(--hijau-sage);
   margin-top: 3px;
 }
 
@@ -193,15 +317,15 @@ body {
 
 .label-kecil {
   font-size: 11px;
-  font-weight: 500;
-  color: var(--teks-redup);
+  font-weight: 700;
+  color: var(--mauve);
   line-height: 1.2;
 }
 
 .nama-titik {
   font-size: 13px;
-  font-weight: 600;
-  color: var(--teks-gelap);
+  font-weight: 700;
+  color: var(--teks);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -209,163 +333,101 @@ body {
 }
 
 .nama-titik.kosong {
-  font-weight: 400;
-  color: var(--teks-redup);
+  font-weight: 600;
+  color: var(--mauve);
 }
 
 .tombol-hapus {
   border: none;
   background: transparent;
-  color: var(--teks-redup);
+  color: var(--mauve);
   font-size: 18px;
   line-height: 1;
   width: 26px;
   height: 26px;
-  border-radius: 6px;
+  border-radius: 50%;
   cursor: pointer;
   align-self: center;
   flex-shrink: 0;
 }
 
 .tombol-hapus:hover {
-  background-color: #fee2e2;
-  color: #dc2626;
+  background-color: rgba(244, 194, 208, 0.55);
+  color: var(--pink-tua);
 }
 
-/* Kotak pencarian lokasi */
-.area-cari {
-  position: relative;
-}
-
-.input-cari {
-  width: 100%;
-  padding: 9px 12px;
-  border: 1px solid var(--garis-halus);
-  border-radius: 10px;
-  font-family: inherit;
-  font-size: 13px;
-  color: var(--teks-gelap);
-  background-color: #f9fafb;
-  outline: none;
-}
-
-.input-cari:focus {
-  background-color: #ffffff;
-  border-color: var(--tosca);
-}
-
-.daftar-saran {
-  position: absolute;
-  top: calc(100% + 6px);
-  left: 0;
-  right: 0;
-  background-color: #ffffff;
-  border: 1px solid var(--garis-halus);
-  border-radius: 12px;
-  box-shadow: var(--bayangan);
-  max-height: 200px;
-  overflow-y: auto;
-  z-index: 1300;
-}
-
-.item-saran {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 9px 12px;
-  font-size: 13px;
-  cursor: pointer;
-  border-bottom: 1px solid #f3f4f6;
-}
-
-.item-saran:last-child {
-  border-bottom: none;
-}
-
-.item-saran:hover {
-  background-color: #f0fdf4;
-}
-
-.item-saran-kategori {
-  font-size: 11px;
-  color: var(--teks-redup);
-  flex-shrink: 0;
-}
-
-/* Pilihan mode berbentuk pill / segmented */
+/* Pilihan mode pill: aktif = pink pastel */
 .pilihan-mode {
   display: grid;
-  grid-template-columns: 1fr 1.25fr;
-  gap: 4px;
-  margin-top: 10px;
-  padding: 4px;
-  background-color: #f1f5f9;
-  border-radius: 999px;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
 }
 
 .tombol-mode {
-  border: none;
-  background: transparent;
-  color: var(--teks-redup);
+  border: 1.5px solid var(--hijau-sage);
+  background-color: #ffffff;
+  color: var(--teks);
   font-family: inherit;
-  font-size: 11.5px;
-  font-weight: 600;
-  padding: 7px 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 8px 10px;
   border-radius: 999px;
   cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
 .tombol-mode.aktif {
-  background-color: #ffffff;
-  color: var(--hijau-tua);
-  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.1);
+  background-color: var(--pink-pastel);
+  border-color: var(--pink-tua);
+  color: var(--teks);
 }
 
-.aksi-kartu {
+/* Dua tombol sejajar berbentuk pill: utama pink tua, kedua putih berborder hijau sage */
+.baris-tombol-aksi {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  gap: 8px;
   margin-top: 10px;
 }
 
 .tombol-utama {
-  width: 100%;
   border: none;
-  border-radius: 10px;
-  padding: 10px 14px;
-  background: var(--gradasi-utama);
+  border-radius: 999px;
+  padding: 10px 16px;
+  background-color: var(--pink-tua);
   color: #ffffff;
   font-family: inherit;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 4px 12px rgba(13, 148, 136, 0.25);
+  box-shadow: 0 4px 12px rgba(217, 70, 122, 0.28);
 }
 
 .tombol-utama:hover {
-  opacity: 0.94;
+  opacity: 0.92;
 }
 
-/* Wadah hasil di panel kiri (menjadi bottom sheet di HP) */
+.tombol-reset {
+  border: 1.5px solid var(--hijau-sage);
+  background-color: #ffffff;
+  color: var(--teks);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 10px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.tombol-reset:hover {
+  background-color: rgba(238, 227, 138, 0.35);
+}
+
+/* Wadah hasil (Animasi Kendaraan + 3. Hasil rute) */
 .wadah-hasil {
   display: flex;
   flex-direction: column;
   gap: 12px;
-}
-
-.pegangan-sheet {
-  display: none;
-  width: 38px;
-  height: 4px;
-  border-radius: 999px;
-  background-color: #cbd5e1;
-  margin: 0 auto 4px;
-  flex-shrink: 0;
-}
-
-.judul-bagian {
-  font-size: 13.5px;
-  font-weight: 700;
-  color: var(--teks-gelap);
 }
 
 /* Kartu Animasi Kendaraan */
@@ -377,26 +439,28 @@ body {
   margin-bottom: 10px;
 }
 
-.lencana-status {
-  font-size: 11px;
-  font-weight: 600;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background-color: #f0fdfa;
-  color: var(--hijau-tua);
-  border: 1px solid #ccfbf1;
+.kepala-animasi .judul-bagian {
+  margin-bottom: 0;
 }
 
-.lencana-status.selesai {
-  background-color: #dcfce7;
-  color: #166534;
-  border-color: #bbf7d0;
+.lencana-status {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background-color: rgba(155, 179, 90, 0.25);
+  color: var(--teks);
+  white-space: nowrap;
 }
 
 .lencana-status.jeda {
-  background-color: #fef3c7;
-  color: #92400e;
-  border-color: #fde68a;
+  background-color: var(--kuning-mentega);
+  color: var(--teks);
+}
+
+.lencana-status.selesai {
+  background-color: var(--pink-pastel);
+  color: var(--teks);
 }
 
 .grup-tombol-animasi {
@@ -406,13 +470,13 @@ body {
 }
 
 .tombol-animasi {
-  border-radius: 10px;
+  border-radius: 999px;
   padding: 8px 8px;
   font-family: inherit;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
-  border: 1px solid transparent;
+  border: 1.5px solid transparent;
   transition: opacity 0.15s ease, background-color 0.15s ease;
 }
 
@@ -422,27 +486,31 @@ body {
 }
 
 .tombol-animasi.utama {
-  background: var(--gradasi-utama);
+  background-color: var(--pink-tua);
   color: #ffffff;
 }
 
-.tombol-animasi.sekunder {
-  background-color: #fefce8;
-  color: #854d0e;
-  border-color: #fde68a;
-}
-
+.tombol-animasi.sekunder,
 .tombol-animasi.garis {
   background-color: #ffffff;
-  color: var(--hijau-tua);
-  border-color: #99f6e4;
+  color: var(--teks);
+  border-color: var(--hijau-sage);
 }
 
-/* Kartu Hasil Rute */
+.tombol-animasi.sekunder:hover:not(:disabled),
+.tombol-animasi.garis:hover:not(:disabled) {
+  background-color: rgba(238, 227, 138, 0.35);
+}
+
+/* Kartu 3. Hasil rute */
 .panel-hasil {
   display: flex;
   flex-direction: column;
   gap: 10px;
+}
+
+.panel-hasil .judul-bagian {
+  margin-bottom: 0;
 }
 
 .chip-urutan {
@@ -456,13 +524,13 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  background-color: #f8fafc;
-  border: 1px solid var(--garis-halus);
+  background-color: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(155, 179, 90, 0.55);
   border-radius: 999px;
-  padding: 3px 9px 3px 4px;
+  padding: 3px 10px 3px 4px;
   font-size: 11.5px;
-  font-weight: 600;
-  color: var(--teks-gelap);
+  font-weight: 700;
+  color: var(--teks);
 }
 
 .chip-lencana {
@@ -471,23 +539,24 @@ body {
   border-radius: 50%;
   color: #ffffff;
   font-size: 10.5px;
-  font-weight: 700;
+  font-weight: 800;
   display: inline-flex;
   align-items: center;
   justify-content: center;
 }
 
 .chip-lencana.awal {
-  background-color: var(--hijau-awal);
+  background-color: var(--hijau-sage);
 }
 
 .chip-lencana.tujuan {
-  background-color: var(--oranye-tujuan);
+  background-color: var(--pink-tua);
 }
 
 .panah-chip {
   font-size: 11px;
-  color: var(--teks-redup);
+  font-weight: 700;
+  color: var(--mauve);
 }
 
 .daftar-ruas-hasil {
@@ -500,15 +569,15 @@ body {
   display: flex;
   align-items: stretch;
   gap: 10px;
-  background-color: #f9fafb;
-  border: 1px solid var(--garis-halus);
-  border-radius: 12px;
-  padding: 9px 11px;
+  background-color: rgba(255, 255, 255, 0.88);
+  border-radius: 15px;
+  padding: 10px 12px;
+  box-shadow: 0 2px 8px rgba(142, 122, 131, 0.08);
 }
 
 .strip-warna-ruas {
-  width: 4px;
-  border-radius: 4px;
+  width: 5px;
+  border-radius: 999px;
   flex-shrink: 0;
 }
 
@@ -526,177 +595,177 @@ body {
 
 .judul-ruas {
   font-size: 12.5px;
-  font-weight: 600;
-  color: var(--teks-gelap);
+  font-weight: 700;
+  color: var(--teks);
   line-height: 1.35;
 }
 
 .jarak-ruas {
   font-size: 12px;
-  font-weight: 700;
-  color: var(--hijau-tua);
+  font-weight: 800;
+  color: var(--pink-tua);
   flex-shrink: 0;
 }
 
 .detail-jalur-ruas {
   font-size: 11px;
-  color: var(--teks-redup);
+  font-weight: 600;
+  color: var(--mauve);
   line-height: 1.4;
   margin-top: 3px;
 }
 
-/* Banner total jarak gelap bergaya ringkas */
+/* Kotak total jarak: latar pink tua / mauve gelap dengan angka krem */
 .kotak-total-hasil {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  background: var(--gradasi-utama);
-  color: #ffffff;
-  border-radius: 12px;
-  padding: 12px 14px;
+  background-color: var(--pink-tua);
+  color: var(--krem);
+  border-radius: 15px;
+  padding: 12px 15px;
 }
 
 .label-total {
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 700;
+  color: #ffffff;
 }
 
 .sublabel-waktu {
   font-size: 11px;
-  opacity: 0.9;
+  font-weight: 600;
+  color: var(--krem);
+  opacity: 0.92;
   margin-top: 2px;
 }
 
 .angka-total-besar {
-  font-size: 22px;
-  font-weight: 700;
+  font-size: 24px;
+  font-weight: 800;
   letter-spacing: -0.02em;
+  color: var(--krem);
   flex-shrink: 0;
 }
 
-/* Baris perbandingan dengan mode lainnya */
+/* Kotak perbandingan: latar kuning mentega lembut dengan border kiri hijau sage */
 .baris-perbandingan {
-  font-size: 11.5px;
-  font-weight: 500;
-  color: #0f766e;
-  background-color: #f0fdfa;
-  border: 1px solid #ccfbf1;
-  border-radius: 10px;
-  padding: 8px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--teks);
+  background-color: rgba(238, 227, 138, 0.42);
+  border-left: 4px solid var(--hijau-sage);
+  border-radius: 12px;
+  padding: 9px 11px;
   line-height: 1.4;
 }
 
-/* Tombol bulat kecil & panel "Jelajahi jaringan jalan" di kanan atas peta */
+/* Kartu paling bawah: "Jelajahi jaringan jalan" */
+.kartu-jelajah {
+  padding: 0;
+  overflow: hidden;
+}
+
 .tombol-jelajah {
-  position: absolute;
-  top: 16px;
-  right: 16px;
-  z-index: 1000;
+  width: 100%;
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 8px;
-  background-color: #ffffff;
-  color: var(--teks-gelap);
-  border: 1px solid var(--garis-halus);
-  border-radius: 999px;
-  padding: 9px 14px;
+  background: transparent;
+  color: var(--pink-tua);
+  border: none;
+  padding: 14px 15px;
   font-family: inherit;
-  font-size: 12.5px;
-  font-weight: 600;
-  box-shadow: var(--bayangan);
+  font-size: 14px;
+  font-weight: 800;
   cursor: pointer;
+  text-align: left;
 }
 
 .tombol-jelajah:hover {
-  background-color: #f9fafb;
+  background-color: rgba(244, 194, 208, 0.25);
+}
+
+.judul-jelajah-baris {
+  display: flex;
+  align-items: center;
+  gap: 9px;
 }
 
 .ikon-jelajah {
-  width: 10px;
-  height: 10px;
+  width: 11px;
+  height: 11px;
   border-radius: 50%;
-  background: var(--gradasi-utama);
-  box-shadow: 0 0 0 3px #ccfbf1;
+  background-color: var(--kuning-mentega);
+  border: 2px solid var(--pink-tua);
+}
+
+.panah-jelajah {
+  font-size: 13px;
+  color: var(--pink-tua);
+  transition: transform 0.15s ease;
+}
+
+.tombol-jelajah[aria-expanded="true"] .panah-jelajah {
+  transform: rotate(180deg);
 }
 
 .panel-jelajah {
-  position: absolute;
-  top: 62px;
-  right: 16px;
-  width: 300px;
-  max-width: calc(100% - 32px);
-  max-height: calc(100% - 140px);
-  background-color: #ffffff;
-  border-radius: 16px;
-  box-shadow: var(--bayangan);
-  padding: 14px;
-  z-index: 1000;
+  padding: 0 15px 15px;
   display: flex;
   flex-direction: column;
   gap: 10px;
-}
-
-.kepala-jelajah {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.judul-jelajah {
-  font-size: 13.5px;
-  font-weight: 700;
-  color: var(--teks-gelap);
+  border-top: 1px solid rgba(244, 194, 208, 0.45);
 }
 
 .subjudul-jelajah {
   font-size: 11.5px;
-  color: var(--teks-redup);
-  margin-top: 2px;
+  font-weight: 700;
+  color: var(--mauve);
+  padding-top: 10px;
 }
 
 .grup-tombol-jelajah {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 7px;
 }
 
 .tombol-jelajah-aksi {
   width: 100%;
   text-align: left;
-  border: 1px solid var(--garis-halus);
-  background-color: #f9fafb;
-  color: var(--teks-gelap);
+  border: 1.5px solid var(--hijau-sage);
+  background-color: #ffffff;
+  color: var(--teks);
   font-family: inherit;
   font-size: 12.5px;
-  font-weight: 600;
-  padding: 8px 12px;
-  border-radius: 10px;
+  font-weight: 700;
+  padding: 8px 14px;
+  border-radius: 999px;
   cursor: pointer;
 }
 
 .tombol-jelajah-aksi:hover {
-  background-color: #f0fdf4;
-  border-color: #99f6e4;
-  color: var(--hijau-tua);
+  background-color: rgba(244, 194, 208, 0.35);
 }
 
 .tombol-jelajah-aksi.aktif {
-  background: var(--gradasi-utama);
+  background-color: var(--pink-tua);
   color: #ffffff;
-  border-color: transparent;
+  border-color: var(--pink-tua);
 }
 
 .isi-jelajah {
-  background-color: #f8fafc;
-  border: 1px solid var(--garis-halus);
-  border-radius: 10px;
+  background-color: rgba(255, 255, 255, 0.9);
+  border-radius: 14px;
   padding: 10px 12px;
   font-size: 12px;
+  font-weight: 600;
   line-height: 1.5;
   overflow-y: auto;
-  max-height: 240px;
+  max-height: 220px;
 }
 
 .daftar-pohon {
@@ -709,7 +778,7 @@ body {
   list-style: none;
   margin: 3px 0 3px 8px;
   padding-left: 12px;
-  border-left: 1.5px dashed #cbd5e1;
+  border-left: 1.5px dashed var(--hijau-sage);
 }
 
 .item-pohon {
@@ -719,30 +788,29 @@ body {
 .label-pohon {
   display: inline-block;
   font-size: 12px;
-  font-weight: 500;
-  color: var(--teks-gelap);
+  font-weight: 600;
+  color: var(--teks);
 }
 
 .label-pohon.akar {
-  font-weight: 700;
-  color: var(--hijau-tua);
+  font-weight: 800;
+  color: var(--pink-tua);
 }
 
 .tombol-bersih-jelajah {
-  border: 1px solid var(--garis-halus);
+  border: 1.5px solid var(--hijau-sage);
   background-color: #ffffff;
-  color: var(--teks-redup);
+  color: var(--teks);
   font-family: inherit;
   font-size: 12px;
-  font-weight: 600;
-  padding: 7px 10px;
-  border-radius: 8px;
+  font-weight: 700;
+  padding: 7px 12px;
+  border-radius: 999px;
   cursor: pointer;
 }
 
 .tombol-bersih-jelajah:hover {
-  color: var(--teks-gelap);
-  background-color: #f3f4f6;
+  background-color: rgba(238, 227, 138, 0.35);
 }
 
 /* Notifikasi ramah di bagian bawah layar */
@@ -752,103 +820,106 @@ body {
   bottom: 24px;
   transform: translateX(-50%);
   z-index: 2000;
-  background-color: #1f2937;
-  color: #ffffff;
-  padding: 11px 18px;
+  background-color: var(--teks);
+  color: var(--krem);
+  padding: 11px 20px;
   border-radius: 999px;
   font-size: 13px;
-  font-weight: 500;
+  font-weight: 700;
   box-shadow: var(--bayangan);
   max-width: calc(100vw - 32px);
   text-align: center;
 }
 
 .notifikasi.peringatan {
-  background: var(--gradasi-utama);
+  background-color: var(--pink-tua);
+  color: #ffffff;
 }
 
 .tersembunyi {
   display: none !important;
 }
 
-/* --- Marker Peta (L.divIcon) --- */
+/* --- Marker Peta (L.divIcon, semua berborder putih) --- */
+/* Lokasi biasa: mauve */
 .marker-biasa {
-  width: 13px;
-  height: 13px;
+  width: 14px;
+  height: 14px;
   border-radius: 50%;
-  background-color: #0f766e;
-  border: 2px solid #ffffff;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.35);
+  background-color: var(--mauve);
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(58, 45, 52, 0.3);
 }
 
+/* Titik penghubung: abu-mauve lembut */
 .marker-penghubung {
-  width: 10px;
-  height: 10px;
+  width: 11px;
+  height: 11px;
   border-radius: 50%;
-  background-color: #64748b;
+  background-color: #b7aab0;
   border: 2px solid #ffffff;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 1px 4px rgba(58, 45, 52, 0.25);
 }
 
-/* Lingkaran hijau bertuliskan "S" untuk titik awal */
+/* Titik awal: hijau sage bertuliskan "S" */
 .marker-awal {
   width: 26px;
   height: 26px;
   border-radius: 50%;
-  background-color: var(--hijau-awal);
+  background-color: var(--hijau-sage);
   color: #ffffff;
   border: 2.5px solid #ffffff;
-  box-shadow: 0 3px 10px rgba(22, 163, 74, 0.55);
-  font-family: "Inter", sans-serif;
+  box-shadow: 0 3px 10px rgba(155, 179, 90, 0.5);
+  font-family: "Nunito", sans-serif;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 800;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-/* Pin oranye bernomor untuk titik tujuan */
+/* Pin tujuan: pink tua bernomor */
 .marker-tujuan {
   width: 26px;
   height: 26px;
   border-radius: 50%;
-  background-color: var(--oranye-tujuan);
+  background-color: var(--pink-tua);
   color: #ffffff;
   border: 2.5px solid #ffffff;
-  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
-  font-family: "Inter", sans-serif;
+  box-shadow: 0 3px 8px rgba(217, 70, 122, 0.45);
+  font-family: "Nunito", sans-serif;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 800;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-/* Marker menyala bernomor saat animasi jelajah BFS/DFS */
+/* Marker penelusuran BFS/DFS: kuning mentega dengan teks pink tua */
 .marker-jelajah {
   width: 26px;
   height: 26px;
   border-radius: 50%;
-  background: var(--gradasi-utama);
-  color: #ffffff;
+  background-color: var(--kuning-mentega);
+  color: var(--pink-tua);
   border: 2.5px solid #ffffff;
-  box-shadow: 0 0 0 5px rgba(13, 148, 136, 0.28), 0 3px 8px rgba(0, 0, 0, 0.35);
-  font-family: "Inter", sans-serif;
-  font-size: 11.5px;
-  font-weight: 700;
+  box-shadow: 0 0 0 4px rgba(155, 179, 90, 0.4), 0 3px 8px rgba(58, 45, 52, 0.25);
+  font-family: "Nunito", sans-serif;
+  font-size: 12px;
+  font-weight: 800;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-/* Ikon motor bergerak di atas rute */
+/* Ikon kendaraan bergerak di atas rute */
 .marker-kendaraan {
   width: 34px;
   height: 34px;
   border-radius: 50%;
   background-color: #ffffff;
-  border: 2.5px solid var(--tosca);
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.32);
+  border: 2.5px solid var(--pink-tua);
+  box-shadow: 0 4px 12px rgba(217, 70, 122, 0.3);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -856,92 +927,45 @@ body {
 
 /* Tooltip nama lokasi saat kursor diarahkan ke marker */
 .leaflet-tooltip.label-lokasi {
-  background-color: #ffffff;
-  color: var(--teks-gelap);
-  border: 1px solid var(--garis-halus);
-  border-radius: 8px;
-  padding: 4px 10px;
-  font-family: "Inter", sans-serif;
+  background-color: rgba(255, 255, 255, 0.96);
+  color: var(--teks);
+  border: 1px solid var(--pink-pastel);
+  border-radius: 999px;
+  padding: 4px 11px;
+  font-family: "Nunito", sans-serif;
   font-size: 12px;
-  font-weight: 600;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(142, 122, 131, 0.2);
 }
 
-/* --- Tampilan Responsif HP (layar penuh + kartu atas + bottom sheet) --- */
+/* --- Tampilan HP: panel pindah ke bawah peta --- */
 @media (max-width: 768px) {
   .wadah-utama {
-    display: block;
-    position: relative;
+    flex-direction: column;
   }
 
   .area-peta {
-    position: fixed;
-    inset: 0;
+    order: 1;
     width: 100%;
-    height: 100%;
+    height: 46vh;
+    flex: none;
   }
 
   .panel-kiri {
-    position: static;
-    width: 0;
-    height: 0;
-    padding: 0;
-    border: none;
-    overflow: visible;
-    background: transparent;
-  }
-
-  #kartu-rute {
-    position: fixed;
-    top: 10px;
-    left: 10px;
-    right: 10px;
-    z-index: 1000;
-    box-shadow: var(--bayangan);
+    order: 2;
+    width: 100%;
+    height: 54vh;
+    border-right: none;
+    border-top: 1px solid rgba(155, 179, 90, 0.4);
     padding: 12px;
   }
 
-  .wadah-daftar-tujuan {
-    max-height: 100px;
-  }
-
-  .wadah-hasil {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 1050;
-    background-color: var(--latar-panel);
-    border-top: 1px solid var(--garis-halus);
-    border-radius: 18px 18px 0 0;
-    box-shadow: 0 -8px 24px rgba(15, 23, 42, 0.15);
-    padding: 10px 12px 14px;
-    max-height: 46vh;
-    overflow-y: auto;
-  }
-
-  .pegangan-sheet {
-    display: block;
-  }
-
-  .tombol-jelajah {
-    top: auto;
-    right: auto;
-    left: 12px;
-    bottom: 18px;
-  }
-
-  .panel-jelajah {
-    top: auto;
-    left: 10px;
-    right: 10px;
-    bottom: 66px;
-    width: auto;
-    max-width: none;
-    max-height: 48vh;
-  }
-
   .notifikasi {
-    bottom: 72px;
+    bottom: 16px;
+  }
+
+  .hiasan-peta-kanan-atas {
+    width: 140px;
+    height: 140px;
   }
 }
