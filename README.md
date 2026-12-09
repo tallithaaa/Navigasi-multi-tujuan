@@ -75,7 +75,12 @@ Jadi di kasus ini greedy malah 508 m lebih jauh. Greedy cepat dan sederhana, tap
 ```
 
 ## Screenshot
--
+<img width="2880" height="1526" alt="TAMPAK UI" src="https://github.com/user-attachments/assets/d18f4183-3e1f-4d9b-bb91-87f3cc84f6d5" />
+
 
 ## Video Demo
--
+
+https://github.com/user-attachments/assets/8fc6e8e6-9497-4310-9e8c-1d7131ca3a05
+
+
+
